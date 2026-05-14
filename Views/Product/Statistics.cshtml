@@ -1,0 +1,31 @@
+﻿@model List<Lab04.Models.ThongKeViewModel>
+
+<h2>THỐNG KÊ SẢN PHẨM THEO DANH MỤC</h2>
+<a asp-action="Index" class="btn btn-secondary mb-3">Quay lại</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên danh mục</th>
+            <th>Số lượng</th>
+            <th>Giá lớn nhất</th>
+            <th>Giá nhỏ nhất</th>
+            <th>Giá trung bình</th>
+            <th>Tổng giá trị</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CategoryName</td>
+                <td>@item.ProductCount</td>
+                <td>@item.MaxPrice.ToString("N0") vnđ</td>
+                <td>@item.MinPrice.ToString("N0") vnđ</td>
+                <td>@item.AvgPrice.ToString("N0") vnđ</td>
+                <td>@item.TotalPrice.ToString("N0") vnđ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
